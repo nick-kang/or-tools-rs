@@ -1,0 +1,15 @@
+[workspace]
+resolver = "3"
+members = ["crates/or-tools-rs-sys", "crates/or-tools-rs", "xtask"]
+default-members = ["crates/or-tools-rs-sys", "crates/or-tools-rs"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "Apache-2.0"
+repository = "https://github.com/nick-kang/or-tools-rs"
+publish = false
+
+[workspace.dependencies]
+ureq = { version = "3", default-features = false, features = ["platform-verifier", "rustls"] }

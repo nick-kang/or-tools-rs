@@ -1,0 +1,59 @@
+# Compiles or-tools' CP-SAT into a static library for each platform and publishes
+# them as a GitHub release, from which the crate's build script downloads them.
+# Run it by hand after moving to another or-tools version. See CONTRIBUTING.md.
+name: Build or-tools
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        runner:
+          - macos-15 # Apple silicon
+          - macos-15-intel
+          # The oldest Ubuntu available. Libraries built on a newer one may not
+          # link on older systems.
+          - ubuntu-22.04
+          - ubuntu-22.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Compile or-tools
+        run: cargo xtask library
+      - name: Test the crate with it
+        run: cargo test --package or-tools-rs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.runner }}
+          path: target/or-tools-cpsat-*.tar.gz
+          if-no-files-found: error
+          compression-level: 0 # Already compressed.
+
+  # Runs only if every platform built and passed its tests.
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: libraries
+          merge-multiple: true
+      - name: Publish the libraries
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(cat crates/or-tools-rs-sys/src/generated/TAG)
+          gh release create "or-tools-$tag" libraries/*.tar.gz \
+            --target "$GITHUB_SHA" \
+            --latest=false \
+            --title "or-tools $tag" \
+            --notes "CP-SAT from or-tools $tag as static libraries. The crate downloads these when it is built."

@@ -1,0 +1,18 @@
+[package]
+name = "or-tools-rs"
+description = "Safe Rust API for the or-tools CP-SAT solver"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "../../README.md"
+publish.workspace = true
+
+[features]
+default = ["download"]
+# Download the prebuilt or-tools library unless ORTOOLS_PREFIX is set.
+download = ["or-tools-rs-sys/download"]
+
+[dependencies]
+or-tools-rs-sys = { path = "../or-tools-rs-sys", version = "0.1.0", default-features = false }
