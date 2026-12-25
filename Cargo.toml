@@ -1,15 +1,16 @@
 [workspace]
 resolver = "3"
-members = ["crates/or-tools-rs-sys", "crates/or-tools-rs", "xtask"]
-default-members = ["crates/or-tools-rs-sys", "crates/or-tools-rs"]
+members = ["crates/ortools-cpsat-sys", "crates/ortools", "xtask"]
+default-members = ["crates/ortools-cpsat-sys", "crates/ortools"]
 
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
 license = "Apache-2.0"
-repository = "https://github.com/nick-kang/or-tools-rs"
-publish = false
+repository = "https://github.com/nick-kang/ortools-rs"
 
 [workspace.dependencies]
+# Must equal the version above, because the two crates are released together.
+ortools-cpsat-sys = { path = "crates/ortools-cpsat-sys", version = "=0.1.0", default-features = false }
 ureq = { version = "3", default-features = false, features = ["platform-verifier", "rustls"] }

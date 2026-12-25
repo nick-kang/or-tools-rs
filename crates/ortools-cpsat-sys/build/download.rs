@@ -62,7 +62,7 @@ fn cache_dir() -> Result<PathBuf> {
             home.join(caches)
         }
     };
-    Ok(base.join("or-tools-rs-sys"))
+    Ok(base.join("ortools-cpsat-sys"))
 }
 
 fn fetch(url: &str, sha256: &str) -> Result<Vec<u8>> {

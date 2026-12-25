@@ -27,7 +27,7 @@ jobs:
       - name: Compile or-tools
         run: cargo xtask library
       - name: Test the crate with it
-        run: cargo test --package or-tools-rs
+        run: cargo test --package ortools
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ matrix.runner }}
@@ -51,7 +51,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag=$(cat crates/or-tools-rs-sys/src/generated/TAG)
+          tag=$(cat crates/ortools-cpsat-sys/src/generated/TAG)
           gh release create "or-tools-$tag" libraries/*.tar.gz \
             --target "$GITHUB_SHA" \
             --latest=false \

@@ -1,12 +1,11 @@
 [package]
-name = "or-tools-rs-sys"
-description = "Generated bindings to the or-tools CP-SAT C API and protos"
+name = "ortools-cpsat-sys"
+description = "Unofficial low-level bindings to the or-tools CP-SAT solver"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
-publish.workspace = true
 links = "ortools"
 build = "build/main.rs"
 

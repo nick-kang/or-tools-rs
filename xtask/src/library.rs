@@ -113,7 +113,7 @@ pub fn build(root: &Path, src: &Path, tag: &str) -> Result<(), Box<dyn Error>> {
         .arg(&prefix)
         .arg("."))?;
     // Make the next build look for the library again.
-    run(Command::new("cargo").args(["clean", "--quiet", "--package", "or-tools-rs-sys"]))?;
+    run(Command::new("cargo").args(["clean", "--quiet", "--package", "ortools-cpsat-sys"]))?;
 
     println!(
         "installed {}\npacked {}",

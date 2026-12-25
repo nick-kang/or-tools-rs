@@ -1,9 +1,9 @@
 use std::thread;
 use std::time::{Duration, Instant};
 
-use or_tools_rs::proto::constraint_proto::Constraint;
-use or_tools_rs::proto::{CumulativeConstraintProto, LinearArgumentProto};
-use or_tools_rs::{BoolVar, Comparison, CpModel, LinearExpr, Solution, SolveError, Solver};
+use ortools::proto::constraint_proto::Constraint;
+use ortools::proto::{CumulativeConstraintProto, LinearArgumentProto};
+use ortools::{BoolVar, Comparison, CpModel, LinearExpr, Solution, SolveError, Solver};
 
 #[allow(dead_code)]
 #[path = "../examples/jobshop.rs"]

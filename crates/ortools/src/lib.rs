@@ -1,7 +1,7 @@
 //! Safe Rust API for the or-tools CP-SAT solver.
 //!
 //! ```
-//! use or_tools_rs::CpModel;
+//! use ortools::CpModel;
 //!
 //! let mut model = CpModel::new();
 //! let x = model.int_var(0..=10, "x");
@@ -13,13 +13,13 @@
 //! let solution = model.solve()?;
 //! assert!(solution.is_optimal());
 //! assert_eq!((solution[x], solution[y]), (2, 10));
-//! # Ok::<(), or_tools_rs::SolveError>(())
+//! # Ok::<(), ortools::SolveError>(())
 //! ```
 //!
 //! A constraint can depend on a true/false variable:
 //!
 //! ```
-//! # let mut model = or_tools_rs::CpModel::new();
+//! # let mut model = ortools::CpModel::new();
 //! # let x = model.int_var(0..=10, "x");
 //! let discount = model.bool_var("discount");
 //! model.add(x.at_least(5)).only_if(discount);
@@ -40,6 +40,6 @@ mod solver;
 pub use cp_model::{Constraint, CpModel, Interval};
 pub use linear_expr::{BoolVar, Comparison, IntVar, LinearExpr};
 /// Messages generated from or-tools, covering all of CP-SAT.
-pub use or_tools_rs_sys::sat as proto;
-pub use or_tools_rs_sys::{CallError, ORTOOLS_TAG, StopHandle};
+pub use ortools_cpsat_sys::sat as proto;
+pub use ortools_cpsat_sys::{CallError, ORTOOLS_TAG, StopHandle};
 pub use solver::{Solution, SolveError, Solver};

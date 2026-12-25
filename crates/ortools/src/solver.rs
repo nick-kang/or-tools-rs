@@ -3,7 +3,7 @@ use std::fmt::{self, Display, Formatter};
 use std::ops::Index;
 use std::time::Duration;
 
-use or_tools_rs_sys::{CallError, Session, StopHandle};
+use ortools_cpsat_sys::{CallError, Session, StopHandle};
 
 use crate::cp_model::CpModel;
 use crate::linear_expr::{BoolVar, IntVar, LinearExpr};
@@ -12,17 +12,17 @@ use crate::proto::{CpSolverResponse, CpSolverStatus, SatParameters};
 /// Settings for one solve.
 ///
 /// ```
-/// # let mut model = or_tools_rs::CpModel::new();
+/// # let mut model = ortools::CpModel::new();
 /// # model.int_var(0..=1, "x");
 /// use std::time::Duration;
 ///
-/// use or_tools_rs::Solver;
+/// use ortools::Solver;
 ///
 /// let solution = Solver::new()
 ///     .time_limit(Duration::from_secs(10))
 ///     .workers(4)
 ///     .solve(&model)?;
-/// # Ok::<(), or_tools_rs::SolveError>(())
+/// # Ok::<(), ortools::SolveError>(())
 /// ```
 #[derive(Debug, Default)]
 #[must_use = "a solver does nothing until `solve` is called"]

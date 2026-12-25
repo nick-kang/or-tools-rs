@@ -4,7 +4,7 @@
 //!
 //! Run with `cargo run --example jobshop`.
 
-use or_tools_rs::{CpModel, IntVar, ORTOOLS_TAG, SolveError};
+use ortools::{CpModel, IntVar, ORTOOLS_TAG, SolveError};
 
 /// `(machine, duration)` for each task of a job, in order.
 pub type Job = Vec<(usize, i64)>;

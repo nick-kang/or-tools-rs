@@ -7,15 +7,16 @@ This file is for working on the crates themselves. To use them, see the
 
 | Path | Contents |
 |---|---|
-| `crates/or-tools-rs` | The safe API, and the only crate that apps add |
-| `crates/or-tools-rs-sys/src/generated` | Bindings and library checksums. Generated, never edited by hand |
-| `crates/or-tools-rs-sys/src/session.rs` | The safe wrapper around the C API, and the only unsafe code |
-| `crates/or-tools-rs-sys/build` | Downloads and links the static or-tools library |
+| `crates/ortools` | The safe API, and the only crate that apps add |
+| `crates/ortools-cpsat-sys/src/generated` | Bindings and library checksums. Generated, never edited by hand |
+| `crates/ortools-cpsat-sys/src/session.rs` | The safe wrapper around the C API, and the only unsafe code |
+| `crates/ortools-cpsat-sys/build` | Downloads and links the static or-tools library |
 | `xtask` | Generates the bindings and compiles the library |
 | `.github/workflows/build-or-tools.yml` | Compiles the library for every platform and publishes it |
+| `.github/workflows/release.yml` | Publishes the crates to crates.io |
 
 They are two crates so that an or-tools update mostly changes generated code in
-`or-tools-rs-sys`, while the handwritten API stays put.
+`ortools-cpsat-sys`, while the handwritten API stays put.
 
 ## Build and test
 
@@ -31,7 +32,7 @@ cargo fmt --all --check
 To try a change in another project, run this there:
 
 ```sh
-cargo add --path <this repository>/crates/or-tools-rs
+cargo add --path <this repository>/crates/ortools
 ```
 
 ## Conventions
@@ -40,14 +41,14 @@ cargo add --path <this repository>/crates/or-tools-rs
   There are two deliberate exceptions: macros implement the repetitive
   operators and comparisons, and builder methods have bare names, such as
   `workers(4)`.
-- Keep unsafe code in `session.rs`. The `or-tools-rs` crate forbids it.
+- Keep unsafe code in `session.rs`. The `ortools` crate forbids it.
 - Keep the README to the bare essentials. Explanations and examples belong in doc
   comments, where `cargo test` runs them.
 - Only wrap a constraint in its own method if that makes it easier to use. The
   rest are available through `add_proto` without any upkeep.
 
-To add a constraint method, put it in `crates/or-tools-rs/src/cp_model.rs` and
-test it in `crates/or-tools-rs/tests/cp_sat.rs`.
+To add a constraint method, put it in `crates/ortools/src/cp_model.rs` and
+test it in `crates/ortools/tests/cp_sat.rs`.
 
 ## The or-tools library
 
@@ -91,3 +92,15 @@ You also need `protoc` and libclang.
    ```
 
 Between steps 3 and 5 the crate can't download a library, so do them on a branch.
+
+## Release the crates
+
+1. Raise both versions in the root `Cargo.toml`, then commit and push.
+2. Publish a GitHub release tagged `v<version>`.
+
+The release workflow then tests both crates on every platform and publishes them
+to crates.io. If it fails halfway, run it again.
+
+It logs in through [Trusted Publishing](https://crates.io/docs/trusted-publishing),
+which has to be set up once in each crate's settings on crates.io, with the
+workflow `release.yml` and the environment `release`.

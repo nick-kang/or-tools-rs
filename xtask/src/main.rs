@@ -17,7 +17,7 @@ use std::{env, fs};
 
 use serde_json::Value;
 
-#[path = "../../crates/or-tools-rs-sys/build/http.rs"]
+#[path = "../../crates/ortools-cpsat-sys/build/http.rs"]
 mod http;
 mod library;
 
@@ -28,7 +28,7 @@ const PROTOS: &[&str] = &[
 ];
 const CP_SAT_HEADER: &str = "ortools/sat/c_api/cp_solver_c.h";
 /// The GitHub repository whose releases hold the static libraries.
-const LIBRARY_REPO: &str = "nick-kang/or-tools-rs";
+const LIBRARY_REPO: &str = "nick-kang/ortools-rs";
 const PLATFORMS: &[&str] = &[
     "macos-aarch64",
     "macos-x86_64",
@@ -41,7 +41,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     let root = Path::new(env!("CARGO_MANIFEST_DIR"))
         .parent()
         .expect("xtask is inside the workspace");
-    let generated = root.join("crates/or-tools-rs-sys/src/generated");
+    let generated = root.join("crates/ortools-cpsat-sys/src/generated");
     match args.iter().map(String::as_str).collect::<Vec<_>>()[..] {
         ["codegen", tag] => codegen(&checkout(root, tag, DEFAULT_REPO)?, &generated, tag),
         ["codegen", tag, repo] => codegen(&checkout(root, tag, repo)?, &generated, tag),

@@ -178,9 +178,9 @@ impl CpModel {
     /// Adds any constraint CP-SAT has, including those without a method here.
     ///
     /// ```
-    /// use or_tools_rs::proto::CumulativeConstraintProto;
-    /// use or_tools_rs::proto::constraint_proto::Constraint;
-    /// use or_tools_rs::{CpModel, LinearExpr};
+    /// use ortools::proto::CumulativeConstraintProto;
+    /// use ortools::proto::constraint_proto::Constraint;
+    /// use ortools::{CpModel, LinearExpr};
     ///
     /// // Two tasks may run at once only if their demands fit the capacity.
     /// let mut model = CpModel::new();
@@ -193,7 +193,7 @@ impl CpModel {
     /// }));
     /// let solution = model.solve()?;
     /// assert!((solution[starts[0]] - solution[starts[1]]).abs() >= 3);
-    /// # Ok::<(), or_tools_rs::SolveError>(())
+    /// # Ok::<(), ortools::SolveError>(())
     /// ```
     pub fn add_proto(&mut self, constraint: Kind) -> Constraint<'_> {
         self.proto.constraints.push(ConstraintProto {
