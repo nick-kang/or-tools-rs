@@ -1,0 +1,4 @@
+macos-aarch64 94a82a79f59252b5962dbc819a0c5eb63ff0cfd88999ca77eb040aab74eceda4 https://github.com/nick-kang/ortools-rs/releases/download/or-tools-v10.0-rc.1/or-tools-cpsat-v10.0-rc.1-macos-aarch64.tar.gz
+macos-x86_64 4353a65f38bf17faac574afa1224eb811d013450770c13e5db51faf63ccf53bc https://github.com/nick-kang/ortools-rs/releases/download/or-tools-v10.0-rc.1/or-tools-cpsat-v10.0-rc.1-macos-x86_64.tar.gz
+linux-aarch64 2faadd72feb29947129cca5763e3ebf43492e064eede92301ef7966d19762000 https://github.com/nick-kang/ortools-rs/releases/download/or-tools-v10.0-rc.1/or-tools-cpsat-v10.0-rc.1-linux-aarch64.tar.gz
+linux-x86_64 a9911621947d50612624ab2e779d439d1b0f7bbdcd55d25266ba585b66c8b456 https://github.com/nick-kang/ortools-rs/releases/download/or-tools-v10.0-rc.1/or-tools-cpsat-v10.0-rc.1-linux-x86_64.tar.gz
