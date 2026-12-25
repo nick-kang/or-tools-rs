@@ -1,0 +1,56 @@
+# Tests both crates and publishes them to crates.io when a GitHub release tagged
+# with their version, such as v0.2.0, is published. See CONTRIBUTING.md.
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    # The or-tools libraries have releases too, tagged or-tools-v*.
+    if: startsWith(github.event.release.tag_name, 'v')
+    strategy:
+      matrix:
+        runner: [macos-15, macos-15-intel, ubuntu-22.04, ubuntu-22.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check that the tag matches the crates' version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[] | select(.name == "ortools").version')
+          echo "tag $TAG, crates $version"
+          test "$TAG" = "v$version"
+      # Uses the published or-tools library, like the crate's users.
+      - run: cargo test --workspace
+
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write # Proves to crates.io that this is our repository.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
+        id: auth
+      - name: Publish to crates.io
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          # Skips what is already there, so that a failed job can be run again.
+          for crate in ortools-cpsat-sys ortools; do
+            if curl -sf "https://index.crates.io/or/to/$crate" | grep -qF "\"vers\":\"${TAG#v}\""; then
+              echo "$crate ${TAG#v} is already published"
+            else
+              cargo publish --package "$crate"
+            fi
+          done
